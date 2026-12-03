@@ -4,7 +4,8 @@
 
 
 switch_player:
-    ldr x1, =current_player
+    adrp x1, current_player@PAGE
+    add x1, x1, current_player@PAGEOFF
     ldr w2, [x1]
     cmp w2, #1
     b.eq player_one

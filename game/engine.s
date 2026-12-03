@@ -8,7 +8,8 @@ start_game:
     stp x29, x30, [sp, #-16]!
     mov x29, sp
 
-    ldr x1, =game_status
+    adrp x1, game_status@PAGE
+    add x1, x1, game_status@PAGEOFF
     mov w2, #0
     str w2, [x1]
 
@@ -16,14 +17,17 @@ start_game:
     bl toss_up
 
     // stores which player goes first from toss_up
-    ldr x2, =current_player
+    adrp x2, current_player@PAGE
+    add x2, x2, current_player@PAGEOFF
     str w0, [x2]
 
     // player symbols
-    ldr x3, =player1_symbol
+    adrp x3, player1_symbol@PAGE
+    add x3, x3, player1_symbol@PAGEOFF
     mov w4, #1
     str w4, [x3]
-    ldr x3, =player2_symbol
+    adrp x3, player2_symbol@PAGE
+    add x3, x3, player2_symbol@PAGEOFF
     mov w4, #-1
     str w4, [x3]
 
@@ -41,7 +45,8 @@ play_turn:
     // saves index passed from frontend onto the stack pointer
     str w0, [sp]
 
-    ldr x1, =game_status
+    adrp x1, game_status@PAGE
+    add x1, x1, game_status@PAGEOFF
     ldr w2, [x1]
     cmp w2, #0
     b.ne invalid_move
@@ -67,7 +72,8 @@ invalid_move:
     b finish_turn
 
 no_winner:
-    ldr x5, =moves_played
+    adrp x5, moves_played@PAGE
+    add x5, x5, moves_played@PAGEOFF
     ldr w6, [x5]
     cmp w6, #9
     b.eq tie_game
@@ -87,7 +93,8 @@ tie_game:
     b game_over
 
 game_over:
-    ldr x1, =game_status
+    adrp x1, game_status@PAGE
+    add x1, x1, game_status@PAGEOFF
     str w0, [x1]
     b finish_turn
 

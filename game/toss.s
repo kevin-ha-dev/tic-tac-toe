@@ -14,7 +14,8 @@ toss_up:
     add w0, w0, #1
 
     // Store random number
-    ldr x1, =toss_winner 
+    adrp x1, toss_winner@PAGE
+    add x1, x1, toss_winner@PAGEOFF 
     str w0, [x1]
 
     ldp x29, x30, [sp], #16

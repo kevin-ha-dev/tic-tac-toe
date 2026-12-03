@@ -10,9 +10,12 @@ check_winner:
     // cols = cell % 3
     msub w3, w2, w1, w0
 
-    ldr x4, =rows
-    ldr x5, =cols
-    ldr x6, =diag
+    adrp x4, rows@PAGE
+    add x4, x4, rows@PAGEOFF
+    adrp x5, cols@PAGE
+    add x5, x5, cols@PAGEOFF
+    adrp x6, diag@PAGE
+    add x6, x6, diag@PAGEOFF
     
     // address of row[i]
     add x7, x4, w2, UXTW #2
@@ -20,7 +23,8 @@ check_winner:
     add x8, x5, w3, UXTW #2
 
     // current player
-    ldr x9, =current_player
+    adrp x9, current_player@PAGE
+    add x9, x9, current_player@PAGEOFF
     ldr w9, [x9]
 
     cmp w9, #1

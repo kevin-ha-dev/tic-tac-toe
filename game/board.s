@@ -2,7 +2,8 @@
 .global clear_board
 
 clear_board:
-    ldr x1, =board
+    adrp x1, board@PAGE
+    add x1, x1, board@PAGEOFF
 
     mov w2, #0
 
@@ -21,7 +22,8 @@ loop:
     b loop
 
 clear_rows:
-    ldr x1, =rows
+    adrp x1, rows@PAGE
+    add x1, x1, rows@PAGEOFF
     mov w2, #0
     mov x3, #0
 
@@ -38,7 +40,8 @@ rows_loop:
     b rows_loop
 
 clear_cols:
-    ldr x1, =cols
+    adrp x1, cols@PAGE
+    add x1, x1, cols@PAGEOFF
     mov w2, #0
     mov x3, #0
 
@@ -55,7 +58,8 @@ cols_loop:
     b cols_loop
 
 clear_diag:
-    ldr x1, =diag
+    adrp x1, diag@PAGE
+    add x1, x1, diag@PAGEOFF
     mov w2, #0
     mov x3, #0
 
@@ -72,7 +76,8 @@ diag_loop:
     b diag_loop
 
 loop_done:
-    ldr x1, =moves_played
+    adrp x1, moves_played@PAGE
+    add x1, x1, moves_played@PAGEOFF
     mov w2, #0
     str w2, [x1]
     ret
@@ -90,14 +95,16 @@ place_mark:
     b.lt invalid_move
 
     // checks if board[i] == 0
-    ldr x1, =board
+    adrp x1, board@PAGE
+    add x1, x1, board@PAGEOFF
     add x2, x1, w0, UXTW #2
     ldr w3, [x2]
     cmp w3, #0
     b.ne invalid_move
 
     // loads current player 
-    ldr x4, =current_player
+    adrp x4, current_player@PAGE
+    add x4, x4, current_player@PAGEOFF
     ldr w5, [x4]
 
     cmp w5, #1
@@ -106,12 +113,14 @@ place_mark:
 
 
 player_one:
-    ldr x8, =player1_symbol
+    adrp x8, player1_symbol@PAGE
+    add x8, x8, player1_symbol@PAGEOFF
     ldr w9, [x8]
     b store_mark
 
 player_two:
-    ldr x8, =player2_symbol
+    adrp x8, player2_symbol@PAGE
+    add x8, x8, player2_symbol@PAGEOFF
     ldr w9, [x8]
     b store_mark
 
@@ -119,7 +128,8 @@ store_mark:
     str w9, [x2]
 
     // increament moves played and sets w0 = 1 for successful move
-    ldr x6, =moves_played
+    adrp x6, moves_played@PAGE
+    add x6, x6, moves_played@PAGEOFF
     ldr w7, [x6]
     add w7, w7, #1
     str w7, [x6]
