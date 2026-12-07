@@ -4,7 +4,7 @@ RAYLIB_CFLAGS = $(shell pkg-config --cflags raylib)
 RAYLIB_LIBS = $(shell pkg-config --libs raylib)
 
 SRCS = main.c frontend/ui.c \
-       game/board.s game/engine.s game/state.s game/turn.s game/toss.s game/winner.s
+       game/board.s game/engine.s game/state.s game/turn.s game/toss.s game/winner.s ai/ai.s
 TARGET = tic-tac-toe
 
 .PHONY: all clean
